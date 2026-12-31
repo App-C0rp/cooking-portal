@@ -118,6 +118,12 @@
 }
 
 @layer base {
+  [dir="rtl"] {
+    --ui-directional-icon-scale: -1 1;
+  }
+  [dir="ltr"] {
+    --ui-directional-icon-scale: none;
+  }
   * {
     @apply border-border outline-ring/50;
   }

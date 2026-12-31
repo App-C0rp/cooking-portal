@@ -16,6 +16,11 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 <!-- END:nextjs-agent-upgrade -->
 
+## TypeScript conventions
+
+- Use `interface` for named object shapes, including component props. Use `extends` when the interface adds fields to another object type.
+- Use `type` for unions, tuples, and aliases that only name an existing or derived type (for example, `Omit<…>` or `StoryObj<…>`).
+
 ## SEO and accessibility
 
 Consider SEO and accessibility in every implementation. For any change that affects users or public pages, verify the relevant checks below before marking it done.
