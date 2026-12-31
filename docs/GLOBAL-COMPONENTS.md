@@ -1,29 +1,29 @@
 # Global component tracker
 
-**19 unique components:** 1 existing and pending review, 18 not started, 0 done. The empty Button placeholder is excluded because the [shared Button](../src/components/ui/button.tsx) already renders. See the [implementation plan](./superpowers/plans/2026-12-31-global-components.md) for setup and verification steps.
+**19 unique components:** 19 done, 0 not started. The existing shared Button is counted once. See the [implementation plan](./superpowers/plans/2026-12-31-global-components.md) and [local verification commands](../README.md#shared-ui-catalog).
 
 **Existing** means renderable, not necessarily design-complete. **Not started** means the repository has only a placeholder. Mark a component **Done** only when the implementation, applicable stories and tests, and relevant accessibility checks are verified. Update the row and summary when status changes.
 
 | Order | Component | Implementation | Story | Test | Next action |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Button | Existing | Missing | Missing | Review the shared Button against the handoff; add RTL stories and tests |
-| 2 | Icon | Not started | — | — | Define decorative versus meaningful icons and RTL mirroring |
-| 3 | Icon Button | Not started | — | — | Compose Button and Icon; require an accessible name |
-| 4 | Brand Logo | Not started | — | — | Confirm the logo asset and its accessible text |
-| 5 | Text Input | Not started | — | — | Build the shared label, help, and error pattern |
-| 6 | Search Input | Not started | — | — | Reuse the text field; cover labeled submit and clear behavior |
-| 7 | Phone Input | Not started | — | — | Keep the number LTR inside the RTL layout |
-| 8 | OTP Input | Not started | — | — | Cover paste, autofill, and LTR code entry without a fixed service-specific length |
-| 9 | Badge | Not started | — | — | Build a non-interactive label with meaningful text |
-| 10 | Filter Chip | Not started | — | — | Cover selected and unselected toggle states |
-| 11 | Segmented Tabs | Not started | — | — | Cover keyboard navigation and panel associations |
-| 12 | Dialog | Not started | — | — | Cover accessible title, dismissal, and focus restoration |
-| 13 | Quantity Stepper | Not started | — | — | Cover labeled controls and both quantity bounds |
-| 14 | Feedback Message | Not started | — | — | Distinguish error and success without relying on color |
-| 15 | Loading State | Not started | — | — | Provide a meaningful loading status |
-| 16 | Empty State | Not started | — | — | Support a useful message and optional action |
-| 17 | Shared Navigation | Not started | — | — | Define shared destination data and current-route semantics |
-| 18 | Desktop Side Rail | Not started | — | — | Render shared destinations as crawlable, keyboard-accessible links |
-| 19 | Mobile Tab Bar | Not started | — | — | Reuse destinations and verify safe-area and keyboard behavior |
+| 1 | Button | [Done](../src/components/ui/button.tsx) | [Verified](../src/components/ui/button.stories.tsx) | [Passed](../tests/components/button.spec.ts) | Keep the existing API; evaluate the draft branded CTA treatment separately |
+| 2 | Icon | [Done](../src/components/ui/icon.tsx) | [Verified](../src/components/ui/icon.stories.tsx) | [Passed](../tests/components/icon.spec.ts) | Ready for integration |
+| 3 | Icon Button | [Done](../src/components/ui/icon-button.tsx) | [Verified](../src/components/ui/icon-button.stories.tsx) | [Passed](../tests/components/icon-button.spec.ts) | Ready for integration |
+| 4 | Brand Logo | [Done](../src/components/ui/brand-logo.tsx) | [Verified](../src/components/ui/brand-logo.stories.tsx) | [Passed](../tests/components/brand-logo.spec.ts) | Use the text wordmark until an approved graphic is available |
+| 5 | Text Input | [Done](../src/components/ui/text-input.tsx) | [Verified](../src/components/ui/text-input.stories.tsx) | [Passed](../tests/components/text-input.spec.ts) | Ready for integration |
+| 6 | Search Input | [Done](../src/components/ui/search-input.tsx) | [Verified](../src/components/ui/search-input.stories.tsx) | [Passed](../tests/components/search-input.spec.ts) | Ready for integration |
+| 7 | Phone Input | [Done](../src/components/ui/phone-input.tsx) | [Verified](../src/components/ui/phone-input.stories.tsx) | [Passed](../tests/components/phone-input.spec.ts) | Ready for integration |
+| 8 | OTP Input | [Done](../src/components/ui/otp-input.tsx) | [Verified](../src/components/ui/otp-input.stories.tsx) | [Passed](../tests/components/otp-input.spec.ts) | Ready for integration |
+| 9 | Badge | [Done](../src/components/ui/badge.tsx) | [Verified](../src/components/ui/badge.stories.tsx) | [Passed](../tests/components/badge.spec.ts) | Ready for integration |
+| 10 | Filter Chip | [Done](../src/components/ui/filter-chip.tsx) | [Verified](../src/components/ui/filter-chip.stories.tsx) | [Passed](../tests/components/filter-chip.spec.ts) | Ready for integration |
+| 11 | Segmented Tabs | [Done](../src/components/ui/segmented-tabs.tsx) | [Verified](../src/components/ui/segmented-tabs.stories.tsx) | [Passed](../tests/components/segmented-tabs.spec.ts) | Ready for integration |
+| 12 | Dialog | [Done](../src/components/ui/dialog.tsx) | [Verified](../src/components/ui/dialog.stories.tsx) | [Passed](../tests/components/dialog.spec.ts) | Ready for integration |
+| 13 | Quantity Stepper | [Done](../src/components/ui/quantity-stepper.tsx) | [Verified](../src/components/ui/quantity-stepper.stories.tsx) | [Passed](../tests/components/quantity-stepper.spec.ts) | Ready for integration |
+| 14 | Feedback Message | [Done](../src/components/ui/feedback-message.tsx) | [Verified](../src/components/ui/feedback-message.stories.tsx) | [Passed](../tests/components/feedback-message.spec.ts) | Ready for integration |
+| 15 | Loading State | [Done](../src/components/ui/loading-state.tsx) | [Verified](../src/components/ui/loading-state.stories.tsx) | [Passed](../tests/components/loading-state.spec.ts) | Ready for integration |
+| 16 | Empty State | [Done](../src/components/ui/empty-state.tsx) | [Verified](../src/components/ui/empty-state.stories.tsx) | [Passed](../tests/components/empty-state.spec.ts) | Ready for integration |
+| 17 | Shared Navigation | [Done](../src/components/ui/shared-navigation.tsx) | [Verified](../src/components/ui/shared-navigation.stories.tsx) | [Passed](../tests/components/shared-navigation.spec.ts) | Ready for integration |
+| 18 | Desktop Side Rail | [Done](../src/components/ui/desktop-side-rail.tsx) | [Verified](../src/components/ui/desktop-side-rail.stories.tsx) | [Passed](../tests/components/desktop-side-rail.spec.ts) | Ready for integration |
+| 19 | Mobile Tab Bar | [Done](../src/components/ui/mobile-tab-bar.tsx) | [Verified](../src/components/ui/mobile-tab-bar.stories.tsx) | [Passed](../tests/components/mobile-tab-bar.spec.ts) | Ready for integration |
 
-**Next:** Set up Storybook and component tests, then work on Button. Feature-specific components are not included in this count.
+**Next:** Integrate shared components when feature work begins. Feature-specific components are not included in this count.
