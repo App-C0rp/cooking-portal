@@ -15,3 +15,24 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## SEO and accessibility
+
+Consider SEO and accessibility in every implementation. For any change that affects users or public pages, verify the relevant checks below before marking it done.
+
+- **SEO:** Decide whether each new or changed route should be indexed. For public, indexable pages, use descriptive, localized titles and descriptions via Next.js metadata, make the primary content available in rendered HTML without requiring interaction, and use crawlable links. Keep canonical URLs, sitemap entries, and indexing directives consistent. Keep private and personalized routes out of the sitemap, and verify that they are not indexable; indexing directives do not replace access control.
+- **Recipe pages:** When a public recipe page qualifies for Recipe structured data, use only facts visible on that page and validate the markup. Verify the rendered metadata and indexing behavior for affected routes rather than relying only on the source configuration.
+- **Accessibility:** Aim for WCAG 2.2 AA. Use semantic HTML, meaningful headings, accessible names and form labels, appropriate alternative text, and sufficient contrast. Verify affected interactions with a keyboard, including focus order, visible focus, and focus restoration for dialogs. Preserve Arabic language and RTL reading order, with LTR inputs where needed (for example, phone numbers and OTP codes).
+- **Verification:** Add automated assertions for relevant SEO or accessibility behavior to the feature's tests. Pair automated accessibility checks with a manual keyboard and focus check for changed interactive UI.
+
+## Text direction
+
+- Arabic (`ar-EG`) and RTL are the app and Storybook defaults for the current rollout. Full LTR locale support is planned for later; do not add an LTR locale, route, or language switcher as part of current component work.
+- Build shared components to inherit the surrounding `dir` rather than hard-coding RTL. Use logical CSS properties or utilities for direction-dependent layout (for example, inline-start spacing instead of left spacing). Mirror directional arrows as appropriate, not logos or non-directional icons. Intentionally LTR values such as phone numbers and OTP codes are exceptions, not a separate locale.
+- Verify current RTL behavior. When a shared component has direction-sensitive layout or interactions, also check it in an isolated LTR wrapper or test fixture, without changing the app or Storybook default.
+
+## Components, Storybook, and tests
+
+- Add a test file with every new feature. Test observable behavior, including relevant error and accessibility states. Add regression coverage when changing existing behavior.
+- Add or update a colocated Storybook story for new or changed shared UI. Show meaningful variants and interaction states in the Arabic RTL preview. Stories do not replace the feature's test file.
+- Update the [global component tracker](docs/GLOBAL-COMPONENTS.md) with the implementation, story, test, and next action. Mark a component done only after the applicable checks pass.
