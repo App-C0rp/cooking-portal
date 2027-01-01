@@ -1,7 +1,12 @@
 import {
-  ChefHatIcon, CompassIcon, FavouriteIcon, Home01Icon, UserCircleIcon,
+  ChefHatIcon,
+  CompassIcon,
+  FavouriteIcon,
+  Home01Icon,
+  UserCircleIcon,
 } from "@hugeicons/core-free-icons";
 import { cn } from "cn";
+
 import { Icon } from "./icon";
 
 const destinations = [
@@ -19,13 +24,20 @@ export interface SharedNavigationProps {
   layout?: "rail" | "tabs";
 }
 
-export function SharedNavigation({ currentPath, label = "التنقل الرئيسي", layout = "rail" }: SharedNavigationProps) {
+export function SharedNavigation({
+  currentPath,
+  label = "التنقل الرئيسي",
+  layout = "rail",
+}: SharedNavigationProps) {
   const pathname = currentPath.replace(/\/+$/, "") || "/";
   const tabs = layout === "tabs";
 
   return (
     <nav aria-label={label}>
-      <ul role="list" className={cn(tabs ? "grid grid-cols-5 gap-1" : "grid gap-1")}>
+      <ul
+        role="list"
+        className={cn(tabs ? "grid grid-cols-5 gap-1" : "grid gap-1")}
+      >
         {destinations.map(({ href, label, icon }) => (
           <li key={href} className="min-w-0">
             <a
@@ -35,7 +47,9 @@ export function SharedNavigation({ currentPath, label = "التنقل الرئي
                 "flex min-h-11 h-full items-center gap-2 rounded-lg font-semibold hover:bg-muted",
                 "aria-[current=page]:bg-accent aria-[current=page]:text-accent-foreground aria-[current=page]:underline underline-offset-4",
                 "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-foreground",
-                tabs ? "flex-col justify-center gap-1 px-0.5 py-2 text-center text-xs" : "px-3 py-2 text-sm",
+                tabs
+                  ? "flex-col justify-center gap-1 px-0.5 py-2 text-center text-xs"
+                  : "px-3 py-2 text-sm",
               )}
             >
               <Icon icon={icon} className="size-5" />

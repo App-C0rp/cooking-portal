@@ -1,6 +1,8 @@
 import { expect, test } from "@playwright/test";
 
-test("supports keyboard submission and clearing with focus restored to the search field", async ({ page }) => {
+test("supports keyboard submission and clearing with focus restored to the search field", async ({
+  page,
+}) => {
   await page.goto("/iframe.html?id=ui-search-input--default&viewMode=story");
   const search = page.getByRole("searchbox", { name: "عبارة البحث" });
   await expect(search).toBeVisible();
@@ -15,5 +17,7 @@ test("supports keyboard submission and clearing with focus restored to the searc
   await page.keyboard.press("Space");
   await expect(search).toBeEmpty();
   await expect(search).toBeFocused();
-  await expect(page.getByRole("button", { name: "بحث", exact: true })).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "بحث", exact: true }),
+  ).toBeVisible();
 });

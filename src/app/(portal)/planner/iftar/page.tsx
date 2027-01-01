@@ -1,6 +1,3 @@
 export default function IftarPlannerPage() {
-  return (
-    <h1>Iftar Planner Page</h1>
-  )
-
+  return <h1>Iftar Planner Page</h1>;
 }

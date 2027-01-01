@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
+
 import { Button } from "./button";
 
 interface FilterChipProps {
@@ -10,7 +11,12 @@ interface FilterChipProps {
   disabled?: boolean;
 }
 
-export function FilterChip({ children, pressed, onPressedChange, disabled }: FilterChipProps) {
+export function FilterChip({
+  children,
+  pressed,
+  onPressedChange,
+  disabled,
+}: FilterChipProps) {
   return (
     <Button
       type="button"

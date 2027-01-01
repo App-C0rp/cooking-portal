@@ -1,6 +1,7 @@
 "use client";
 
 import { Add01Icon, MinusSignIcon } from "@hugeicons/core-free-icons";
+
 import { IconButton } from "./icon-button";
 
 interface QuantityStepperProps {
@@ -16,10 +17,21 @@ interface QuantityStepperProps {
 
 /** A controlled control for whole-number quantities between min and max. */
 export function QuantityStepper({
-  label, decreaseLabel, increaseLabel, value, min, max, onValueChange, formatValue = String,
+  label,
+  decreaseLabel,
+  increaseLabel,
+  value,
+  min,
+  max,
+  onValueChange,
+  formatValue = String,
 }: QuantityStepperProps) {
   return (
-    <div role="group" aria-label={label} className="inline-flex items-center gap-3">
+    <div
+      role="group"
+      aria-label={label}
+      className="inline-flex items-center gap-3"
+    >
       <IconButton
         icon={MinusSignIcon}
         label={decreaseLabel}

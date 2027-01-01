@@ -1,6 +1,7 @@
 import { Add01Icon } from "@hugeicons/core-free-icons";
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { useState, type ComponentProps } from "react";
+
 import { IconButton } from "./icon-button";
 
 const meta = {
@@ -22,5 +23,7 @@ function InteractiveExample(props: ComponentProps<typeof IconButton>) {
   );
 }
 
-export const Default: Story = { render: (args) => <InteractiveExample {...args} /> };
+export const Default: Story = {
+  render: (args) => <InteractiveExample {...args} />,
+};
 export const Disabled: Story = { ...Default, args: { disabled: true } };

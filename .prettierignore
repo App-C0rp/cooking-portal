@@ -1,0 +1,15 @@
+.next/
+out/
+build/
+node_modules/
+.husky/_/
+.superpowers/sdd/
+coverage/
+storybook-static/
+playwright-report/
+test-results/
+next-env.d.ts
+*.tsbuildinfo
+package-lock.json
+*.lock
+docs/orange-ramadan-design-system/

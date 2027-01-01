@@ -14,7 +14,9 @@ export function IftarDishesDialog() {
           <Dialog.Title className="mb-4 text-lg font-semibold">
             السفرة فيها إيه؟
           </Dialog.Title>
-          <Dialog.Close render={<Button variant="outline" />}>إغلاق</Dialog.Close>
+          <Dialog.Close render={<Button variant="outline" />}>
+            إغلاق
+          </Dialog.Close>
         </Dialog.Popup>
       </Dialog.Portal>
     </Dialog.Root>

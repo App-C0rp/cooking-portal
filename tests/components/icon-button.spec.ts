@@ -1,6 +1,8 @@
 import { expect, test } from "@playwright/test";
 
-test("an icon-only button has a name, visible focus, and keyboard activation", async ({ page }) => {
+test("an icon-only button has a name, visible focus, and keyboard activation", async ({
+  page,
+}) => {
   await page.goto("/iframe.html?id=ui-icon-button--default&viewMode=story");
   const button = page.getByRole("button", { name: "إضافة" });
   await expect(button).toBeVisible();
@@ -12,7 +14,9 @@ test("an icon-only button has a name, visible focus, and keyboard activation", a
   await expect(page.getByRole("status")).toHaveText("تمت الإضافة");
 });
 
-test("a disabled icon-only button skips focus and does not activate", async ({ page }) => {
+test("a disabled icon-only button skips focus and does not activate", async ({
+  page,
+}) => {
   await page.goto("/iframe.html?id=ui-icon-button--disabled&viewMode=story");
   const button = page.getByRole("button", { name: "إضافة" });
   await expect(button).toBeDisabled();

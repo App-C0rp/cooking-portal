@@ -1,10 +1,16 @@
 import { expect, test } from "@playwright/test";
 
 for (const direction of ["rtl", "ltr"] as const) {
-  test(`navigates visually in ${direction} with a correctly associated tab panel`, async ({ page }) => {
+  test(`navigates visually in ${direction} with a correctly associated tab panel`, async ({
+    page,
+  }) => {
     const story = direction === "rtl" ? "default" : "isolated-ltr";
-    await page.goto(`/iframe.html?id=ui-segmented-tabs--${story}&viewMode=story`);
-    await expect(page.getByRole("tablist", { name: "نوع العرض" })).toBeVisible();
+    await page.goto(
+      `/iframe.html?id=ui-segmented-tabs--${story}&viewMode=story`,
+    );
+    await expect(
+      page.getByRole("tablist", { name: "نوع العرض" }),
+    ).toBeVisible();
     const first = page.getByRole("tab", { name: "ملخص العرض" });
     const second = page.getByRole("tab", { name: "تفاصيل العرض" });
     await page.keyboard.press("Tab");
@@ -17,7 +23,12 @@ for (const direction of ["rtl", "ltr"] as const) {
     await expect(second).toHaveAttribute("aria-selected", "true");
     const panel = page.getByRole("tabpanel", { name: "تفاصيل العرض" });
     await expect(panel).toBeVisible();
-    await expect(panel).toHaveAttribute("id", (await second.getAttribute("aria-controls"))!);
-    await expect(page.getByRole("tabpanel", { name: "ملخص العرض" })).toHaveCount(0);
+    await expect(panel).toHaveAttribute(
+      "id",
+      (await second.getAttribute("aria-controls"))!,
+    );
+    await expect(
+      page.getByRole("tabpanel", { name: "ملخص العرض" }),
+    ).toHaveCount(0);
   });
 }

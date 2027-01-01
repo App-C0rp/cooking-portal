@@ -17,16 +17,29 @@ interface SegmentedTabsProps {
   defaultValue?: string;
 }
 
-export function SegmentedTabs({ label, segments, defaultValue }: SegmentedTabsProps) {
+export function SegmentedTabs({
+  label,
+  segments,
+  defaultValue,
+}: SegmentedTabsProps) {
   const [direction, setDirection] = useState<"ltr" | "rtl">("ltr");
   const readDirection = useCallback((node: HTMLDivElement | null) => {
-    if (node) setDirection(getComputedStyle(node).direction === "rtl" ? "rtl" : "ltr");
+    if (node)
+      setDirection(getComputedStyle(node).direction === "rtl" ? "rtl" : "ltr");
   }, []);
 
   return (
     <DirectionProvider direction={direction}>
-      <Tabs.Root ref={readDirection} defaultValue={defaultValue ?? segments.find((segment) => !segment.disabled)?.value}>
-        <Tabs.List aria-label={label} className="inline-flex max-w-full gap-1 rounded-xl bg-muted p-1">
+      <Tabs.Root
+        ref={readDirection}
+        defaultValue={
+          defaultValue ?? segments.find((segment) => !segment.disabled)?.value
+        }
+      >
+        <Tabs.List
+          aria-label={label}
+          className="inline-flex max-w-full gap-1 rounded-xl bg-muted p-1"
+        >
           {segments.map(({ value, label, disabled }) => (
             <Tabs.Tab
               key={value}

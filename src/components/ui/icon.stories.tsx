@@ -1,5 +1,6 @@
 import { ArrowLeft01Icon, PlayIcon } from "@hugeicons/core-free-icons";
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+
 import { Icon } from "./icon";
 
 const meta = {
@@ -20,9 +21,18 @@ export const Default: Story = {
   ),
 };
 
-export const IsolatedLtr: Story = { ...Default, parameters: { direction: "ltr" } };
+export const IsolatedLtr: Story = {
+  ...Default,
+  parameters: { direction: "ltr" },
+};
 
 export const NestedLtr: Story = {
   ...Default,
-  decorators: [(Story) => <div dir="ltr"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div dir="ltr">
+        <Story />
+      </div>
+    ),
+  ],
 };

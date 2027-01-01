@@ -26,11 +26,16 @@ export function TextInput({
 
   return (
     <div className="grid gap-1.5">
-      <label htmlFor={fieldId} className="text-sm font-semibold">{label}</label>
+      <label htmlFor={fieldId} className="text-sm font-semibold">
+        {label}
+      </label>
       <input
         {...props}
         id={fieldId}
-        aria-describedby={[describedBy, descriptionId, errorId].filter(Boolean).join(" ") || undefined}
+        aria-describedby={
+          [describedBy, descriptionId, errorId].filter(Boolean).join(" ") ||
+          undefined
+        }
         aria-invalid={error ? true : invalid}
         className={cn(
           "min-h-11 w-full min-w-0 rounded-lg border border-muted-foreground bg-background px-3 py-2",
@@ -39,8 +44,16 @@ export function TextInput({
           className,
         )}
       />
-      {description && <p id={descriptionId} className="text-sm text-muted-foreground">{description}</p>}
-      {error && <p id={errorId} className="text-sm text-destructive">{error}</p>}
+      {description && (
+        <p id={descriptionId} className="text-sm text-muted-foreground">
+          {description}
+        </p>
+      )}
+      {error && (
+        <p id={errorId} className="text-sm text-destructive">
+          {error}
+        </p>
+      )}
     </div>
   );
 }

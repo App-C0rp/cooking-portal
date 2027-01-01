@@ -1,7 +1,11 @@
 import { expect, test } from "@playwright/test";
 
-test("the quantity is announced and keyboard controls respect both bounds", async ({ page }) => {
-  await page.goto("/iframe.html?id=ui-quantity-stepper--default&viewMode=story");
+test("the quantity is announced and keyboard controls respect both bounds", async ({
+  page,
+}) => {
+  await page.goto(
+    "/iframe.html?id=ui-quantity-stepper--default&viewMode=story",
+  );
   const group = page.getByRole("group", { name: "الكمية" });
   await expect(group).toBeVisible();
   const decrease = group.getByRole("button", { name: "تقليل الكمية" });
