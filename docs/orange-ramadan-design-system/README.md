@@ -2,7 +2,7 @@
 
 Orange Ramadan Phase 1 · Frontend handoff draft
 
-Use this package as the shared design foundation for the Next.js app. `tokens.css` contains the reusable CSS custom properties. `preview.html` is an offline specimen for Arabic type, palettes, controls, and countdown cards. When integrating the tokens, use the Tailwind examples below as a starting point. The preview’s CSS and script are only for the specimen.
+Use this package as the shared design foundation for the Next.js app. The reusable CSS custom properties live in [tokens.css](../../src/styles/tokens.css) and are imported by [globals.css](../../src/app/globals.css). `preview.html` is an offline specimen for Arabic type, palettes, controls, and countdown cards. The preview’s CSS and script are only for the specimen.
 
 `fonts.css` registers the bundled Baloo Bhaijaan 2 and Rubik variable fonts. The `fonts/` directory contains both font files and their SIL Open Font License notices. Keep the notices with the fonts when moving the assets into the project. [Baloo Bhaijaan 2 source](https://github.com/google/fonts/tree/main/ofl/baloobhaijaan2) · [Rubik source](https://github.com/google/fonts/tree/main/ofl/rubik)
 
@@ -39,11 +39,11 @@ Use this package as the shared design foundation for the Next.js app. `tokens.cs
 
 The button, chip, recipe card, countdown, and navigation examples come from the Figma core board. The interaction and state details above are implementation proposals. Give the same action a stable analytics ID in every layout. For instance, a future countdown card can expose `data-analytics-id="open_meal_planner"` and `data-meal-type="iftar"` or `"suhoor"`. Register the actual analytics behavior when the app is wired. [Core Components](https://www.figma.com/design/4E8VMa9pomxeXmDpmMWv0y/Orange-Foodies?node-id=819-2)
 
-Home imports the [Plan 2 dialog](../../src/components/iftar-dishes-dialog.tsx) from the global components folder. For the current file and URL mapping, see the [route structure](../FIGMA-DESIGN-REVIEW.md#current-route-structure).
+Home composes the shared dialog in its [Ramadan panel](../../src/features/home/components/ramadan-panel.tsx). For the current file and URL mapping, see the [route structure](../FIGMA-DESIGN-REVIEW.md#current-route-structure).
 
 ## Tailwind CSS usage
 
-Load `tokens.css` with the eventual Tailwind entry stylesheet. The examples use bracketed arbitrary properties, which lets the team keep the same token source while it decides how to configure its Tailwind version. Keep these class strings literal so the compiler can discover them. [Tailwind CSS arbitrary properties](https://tailwindcss.com/docs/adding-custom-styles) · [Tailwind CSS v3 reference](https://v3.tailwindcss.com/docs/adding-custom-styles)
+The app and Storybook load the same tokens through [globals.css](../../src/app/globals.css). Keep utility classes literal so Tailwind can discover them and prefer its CSS-variable shorthand where available. [Tailwind CSS custom styles](https://tailwindcss.com/docs/adding-custom-styles)
 
 ```html
 <button type="button"

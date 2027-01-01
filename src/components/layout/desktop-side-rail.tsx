@@ -1,4 +1,5 @@
-import { BrandLogo } from "./brand-logo";
+import { BrandLogo } from "@/components/ui/brand-logo";
+
 import {
   SharedNavigation,
   type SharedNavigationProps,

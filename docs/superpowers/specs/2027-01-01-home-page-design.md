@@ -1,0 +1,10 @@
+# Orange Ramadan Home design
+
+**Goal:** Give anonymous visitors an Arabic RTL landing page where they can discover Ramadan recipes and reach existing portal entry points without signing in.
+
+**Approved approach:** One responsive `/` route with a shared content structure and mobile-first CSS. Use the [390px Home frame](https://www.figma.com/design/4E8VMa9pomxeXmDpmMWv0y/Orange-UI?node-id=969-4679), not the adjacent updated variant that repeats the countdown, and the [1440px Home frame](https://www.figma.com/design/4E8VMa9pomxeXmDpmMWv0y/Orange-UI?node-id=696-1324). Separate mobile and desktop implementations would duplicate data, state, and accessibility work; a fixture-only landing page would not exercise the API. See the [design system](../../orange-ramadan-design-system/README.md) for RTL, tokens, and component usage.
+
+- **Mobile:** Place the header, countdown panel, carousel, and recipe collections in that order. Use bottom tabs with room for the safe area and the last focusable content.
+- **Desktop:** Use the right rail, place the countdown beside the featured media, and arrange supported recipe collections side by side when space allows. Keep one main landmark and a coherent reading order.
+- **Data:** Render public API content on the server, without sending credentials or inventing data. Use the carousel's admin order, the documented featured-video query, and newest published recipes where the label matches the feed. Keep the countdown's active meal label and day when provided; don't run a live timer until timestamp and rollover semantics are confirmed. Keep the existing Home dialog behavior; planner generation, billing, favorites mutations, and new detail pages are separate work. Do not label generic results as a chef-specific or curated collection.
+- **Scope and dependencies:** Use the installed Next.js, React, Tailwind, Base UI, Hugeicons, Zod, and Playwright stack. Keep the route thin and separate feature page, components, hooks, and non-React logic. Missing approved promo assets or unavailable sections must not be represented by fictional production content.

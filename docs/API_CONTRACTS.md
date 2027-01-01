@@ -16,27 +16,27 @@
 
 ## API overview
 
-| Item | Contract |
-| --- | --- |
-| API | Orange Foodies API |
-| Base URL | `http://5.222.7.81.nip.io/api/v1` |
-| Route version | `v1`; no other version is listed |
-| API document version | `0.0.1` (`info.version`) |
-| OpenAPI version | `3.1.2` |
-| Scope | 16 operations across 15 paths: Home (2), Recipe filters (3), Recipes (2), Favourites (3), Authentication (6) |
-| Media types | All documented request and response bodies use `application/json`. No other media type is listed. |
+| Item                 | Contract                                                                                                     |
+| -------------------- | ------------------------------------------------------------------------------------------------------------ |
+| API                  | Orange Foodies API                                                                                           |
+| Base URL             | `http://5.222.7.81.nip.io/api/v1`                                                                            |
+| Route version        | `v1`; no other version is listed                                                                             |
+| API document version | `0.0.1` (`info.version`)                                                                                     |
+| OpenAPI version      | `3.1.2`                                                                                                      |
+| Scope                | 16 operations across 15 paths: Home (2), Recipe filters (3), Recipes (2), Favourites (3), Authentication (6) |
+| Media types          | All documented request and response bodies use `application/json`. No other media type is listed.            |
 
 Paths below are relative to the base URL. This is a snapshot of the published contract, not a claim about responses observed at runtime. **Not documented** means the source does not specify the contract; it does not mean the server rejects the input or cannot return the response. Unless a constraint, example, or default is shown, it is not documented. No response headers or explicit request/response body examples are specified; the supplied examples are query parameters. The Arabic message constants below come from response schemas, not example payloads.
 
 ## Authentication and headers
 
-| Header | Requirement |
-| --- | --- |
-| `Authorization: Bearer <token>` | Required for all Favourites operations, `GET /auth/me` and `POST /auth/sign-out`. These inherit the global HTTP bearer scheme (`http`). No token format, role or scope requirement is documented. |
+| Header                                     | Requirement                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Authorization: Bearer <token>`            | Required for all Favourites operations, `GET /auth/me` and `POST /auth/sign-out`. These inherit the global HTTP bearer scheme (`http`). No token format, role or scope requirement is documented.                                                                                                                                                                                                                                                                    |
 | `Authorization: Bearer <token>` (optional) | The seven public Home, Recipe filters, and Recipes operations declare `security: []`; the overview recommends sending the token with public requests so recipe `is_favorite` is personalized. Register and sign-in also declare `security: []`, but their summaries instruct callers to pass the guest token to retain or merge the guest's saved items. Guest creation and OTP do not require authentication; a reason to send a token to either is not documented. |
-| `Accept-Language` | Documented for all 16 operations; optional in the parameter schema, recommended on every request by the overview. String, enum `ar\|en`, default `ar`. Responses return each text in one language. Missing or unsupported language falls back to Arabic; missing translations also fall back to Arabic. |
-| `Content-Type: application/json` | Use for the required JSON bodies on OTP, register and sign-in. The header is not declared as a separate parameter. |
-| Other headers | Not documented. The specification does not define a cookie or CSRF authentication scheme for frontend clients. |
+| `Accept-Language`                          | Documented for all 16 operations; optional in the parameter schema, recommended on every request by the overview. String, enum `ar\|en`, default `ar`. Responses return each text in one language. Missing or unsupported language falls back to Arabic; missing translations also fall back to Arabic.                                                                                                                                                              |
+| `Content-Type: application/json`           | Use for the required JSON bodies on OTP, register and sign-in. The header is not declared as a separate parameter.                                                                                                                                                                                                                                                                                                                                                   |
+| Other headers                              | Not documented. The specification does not define a cookie or CSRF authentication scheme for frontend clients.                                                                                                                                                                                                                                                                                                                                                       |
 
 Guest creation, registration and sign-in are described as returning a bearer token. Registration or sign-in with a guest token replaces it with the returned token. The shared `UserResource` does **not** require the `token` key, even on issuance routes; see the [backend questions](#documentation-gaps-and-backend-questions).
 
@@ -88,18 +88,18 @@ Guest creation, registration and sign-in are described as returning a bearer tok
 - **Request:** No path parameters or body are documented. See `RecipesQuery` and the query table below.
 - **Responses:** `200` — `PaginatedRecipesResponse`. No error status is documented.
 
-| Query parameter (all optional) | Type | Documented behavior and examples |
-| --- | --- | --- |
-| `tags` | string | Comma-separated slugs, e.g. `lina,quick-meals`. The description also allows bracket-array input (`tags[]`). Matches any supplied slug. |
-| `meal` | string | A meal slug, e.g. `iftar`. |
-| `upcoming_meal` | boolean | Restricts to the next Ramadan meal: iftar from Fajr to Maghrib (Cairo time), suhoor otherwise. |
-| `dish_type` | integer | A dish type ID from `GET /dish-types`. |
-| `search` | string | Case-insensitive title or ingredient match in any language. Ignored below 2 characters; this is not declared as a validation failure. Example: `عدس`. |
-| `quick` | boolean | Restricts to recipes with cook time of at most 20 minutes. |
-| `has_video` | boolean | Restricts to recipes with a video. |
-| `featured` | boolean | Restricts to featured recipes. Documented reels request query: `featured=1&has_video=1&per_page=2`. |
-| `per_page` | integer | Default 15. The description says at most 150; there is no schema maximum or request minimum. Out-of-range handling is not documented. |
-| `sort` | object | Default ordering is newest first. Description lists `sort[published_at][type]` and `sort[cook_minutes][type]`, with `asc` or `desc`. The example object is `{"cook_minutes":{"type":"asc"}}`, corresponding to `sort[cook_minutes][type]=asc`. The source specifies `x-deepObject-style: qs`, but no formal nested property schema. |
+| Query parameter (all optional) | Type    | Documented behavior and examples                                                                                                                                                                                                                                                                                                    |
+| ------------------------------ | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tags`                         | string  | Comma-separated slugs, e.g. `lina,quick-meals`. The description also allows bracket-array input (`tags[]`). Matches any supplied slug.                                                                                                                                                                                              |
+| `meal`                         | string  | A meal slug, e.g. `iftar`.                                                                                                                                                                                                                                                                                                          |
+| `upcoming_meal`                | boolean | Restricts to the next Ramadan meal: iftar from Fajr to Maghrib (Cairo time), suhoor otherwise.                                                                                                                                                                                                                                      |
+| `dish_type`                    | integer | A dish type ID from `GET /dish-types`.                                                                                                                                                                                                                                                                                              |
+| `search`                       | string  | Case-insensitive title or ingredient match in any language. Ignored below 2 characters; this is not declared as a validation failure. Example: `عدس`.                                                                                                                                                                               |
+| `quick`                        | boolean | Restricts to recipes with cook time of at most 20 minutes.                                                                                                                                                                                                                                                                          |
+| `has_video`                    | boolean | Restricts to recipes with a video.                                                                                                                                                                                                                                                                                                  |
+| `featured`                     | boolean | Restricts to featured recipes. Documented reels request query: `featured=1&has_video=1&per_page=2`.                                                                                                                                                                                                                                 |
+| `per_page`                     | integer | Default 15. The description says at most 150; there is no schema maximum or request minimum. Out-of-range handling is not documented.                                                                                                                                                                                               |
+| `sort`                         | object  | Default ordering is newest first. Description lists `sort[published_at][type]` and `sort[cook_minutes][type]`, with `asc` or `desc`. The example object is `{"cook_minutes":{"type":"asc"}}`, corresponding to `sort[cook_minutes][type]=asc`. The source specifies `x-deepObject-style: qs`, but no formal nested property schema. |
 
 The response includes `meta.current_page`, `meta.last_page`, `meta.per_page` and `meta.total`. The spec does not declare a `page` query parameter, a cursor or a pagination links object. Which boolean encodings are accepted beyond the reels example, and how multiple sort keys are handled, are not documented.
 
@@ -118,12 +118,13 @@ The response includes `meta.current_page`, `meta.last_page`, `meta.per_page` and
 - **Auth and headers:** Bearer required; see [common headers](#authentication-and-headers). The collection belongs to the token's user.
 - **Request:** No path parameters or body are documented. Explicit query parameters (see `FavoritesQuery`):
 
-  | Query parameter | Type | Documented behavior |
-  | --- | --- | --- |
-  | `has_video` | optional boolean | Restricts to recipes with a video; no default is specified. |
-  | `per_page` | optional integer | Default 15; at most 150 per the description, not a schema maximum. No request minimum is specified. |
+  | Query parameter | Type             | Documented behavior                                                                                 |
+  | --------------- | ---------------- | --------------------------------------------------------------------------------------------------- |
+  | `has_video`     | optional boolean | Restricts to recipes with a video; no default is specified.                                         |
+  | `per_page`      | optional integer | Default 15; at most 150 per the description, not a schema maximum. No request minimum is specified. |
 
   The summary says it takes the filters of `GET /recipes`, but the operation only declares the two parameters above. The additional filter names, sorting controls and a page selector are not confirmed by this operation's schema.
+
 - **Responses:** `200` — `PaginatedRecipesResponse`. `401` — [AuthenticationException](#error-response-contracts).
 
 ### PUT /favorites/{recipe}
@@ -279,7 +280,9 @@ export interface PaginationMeta {
   total: number; // integer, minimum 0; total items being paginated
 }
 
-export interface PaginatedRecipesResponse extends DataResponse<RecipeResource[]> {
+export interface PaginatedRecipesResponse extends DataResponse<
+  RecipeResource[]
+> {
   meta: PaginationMeta;
 }
 
@@ -423,8 +426,9 @@ export interface LiteralMessageWithError<Message extends string> {
   error: EmbeddedError;
 }
 
-export interface LiteralMessageWithErrors<Message extends string>
-  extends LiteralMessageWithError<Message> {
+export interface LiteralMessageWithErrors<
+  Message extends string,
+> extends LiteralMessageWithError<Message> {
   errors: string;
 }
 
@@ -444,21 +448,23 @@ export type MultiShapeSuccess<Message extends string> =
   | UnconstrainedData
   | DataResponse<null>;
 
-export type AddFavoriteResponse = MultiShapeSuccess<"تمت إضافة الوصفة إلى المفضلة.">;
-export type RemoveFavoriteResponse = MultiShapeSuccess<"تمت إزالة الوصفة من المفضلة.">;
+export type AddFavoriteResponse =
+  MultiShapeSuccess<"تمت إضافة الوصفة إلى المفضلة.">;
+export type RemoveFavoriteResponse =
+  MultiShapeSuccess<"تمت إزالة الوصفة من المفضلة.">;
 export type SendOtpResponse = MultiShapeSuccess<"تم إرسال رمز التحقق.">;
 export type SignOutResponse = MultiShapeSuccess<"تم تسجيل الخروج.">;
 ```
 
 ## Error response contracts
 
-| Status | Source / TypeScript type | Documented JSON body |
-| --- | --- | --- |
-| `401` | `AuthenticationException` (reusable) | Required `message: string`, an error overview. |
-| `404` | `ModelNotFoundException` (reusable) | Required `message: string`, an error overview. Applies only where explicitly referenced, not to the sign-in prose-only `404`. |
-| `422` | `ValidationException` (reusable) | Required `message: string` and `errors: Record<string, string[]>`. The object keys are validation field names; key set and message strings are not enumerated. |
-| `429` | `TooManyRequestsResponse` (inline on the four public auth POST operations) | Required `message: string`, an error overview. Rate-limit/Retry-After response headers are not documented. |
-| `400`, `409`, prose-only `404` | Register and/or sign-in summaries only; see those operations | Not documented. Treat the body as `unknown` if exposed to frontend code. |
+| Status                         | Source / TypeScript type                                                   | Documented JSON body                                                                                                                                           |
+| ------------------------------ | -------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `401`                          | `AuthenticationException` (reusable)                                       | Required `message: string`, an error overview.                                                                                                                 |
+| `404`                          | `ModelNotFoundException` (reusable)                                        | Required `message: string`, an error overview. Applies only where explicitly referenced, not to the sign-in prose-only `404`.                                  |
+| `422`                          | `ValidationException` (reusable)                                           | Required `message: string` and `errors: Record<string, string[]>`. The object keys are validation field names; key set and message strings are not enumerated. |
+| `429`                          | `TooManyRequestsResponse` (inline on the four public auth POST operations) | Required `message: string`, an error overview. Rate-limit/Retry-After response headers are not documented.                                                     |
+| `400`, `409`, prose-only `404` | Register and/or sign-in summaries only; see those operations               | Not documented. Treat the body as `unknown` if exposed to frontend code.                                                                                       |
 
 ```ts
 export interface MessageErrorResponse {
@@ -478,16 +484,16 @@ The `EmbeddedError` fields and error-code enum are from the four ambiguous `200`
 
 ## Documentation gaps and backend questions
 
-| Scope | What is incomplete or ambiguous | Question for the backend team |
-| --- | --- | --- |
-| `PUT /favorites/{recipe}`, `DELETE /favorites/{recipe}`, `POST /auth/otp`, `POST /auth/sign-out` | `200` uses overlapping, partly unconstrained success/error-like branches. | What is the exact success body in both languages? Are error-shaped branches valid on `200`? If so, what is the stable discriminator, and what is the type of `error.request_id`? |
-| `POST /auth/register`, `POST /auth/sign-in` | Business errors are mentioned only in operation summaries; optional guest bearer behavior is prose-only. | Add the missing status/content/schema entries and document how an absent, expired or non-guest bearer affects migration. |
-| `POST /auth/guest`, register, sign-in, `GET /auth/me`; `UserResource` | Issuance summaries imply a token, but the shared schema marks it optional. Guest `name` and `phone` are required non-null strings with no documented placeholder or guest-specific semantics. | Is the token always present on issuance and absent on `/auth/me`? What values represent missing guest profile fields? What are token lifetime and invalidation rules? |
-| OTP, register and sign-in request schemas | Phone and OTP code are typed as strings only. OTP quotas are stated, but the other auth quotas and retry metadata are absent. | Which phone representations and OTP lengths/characters are accepted? How long is the code valid, and how should clients determine when to retry? |
-| `GET /recipes`, `GET /favorites` | Pagination metadata exists without a documented page selector. Favourites claims the recipe filters but models only `has_video` and `per_page`. Boolean and nested sort serialization are only partially described. | How does the client request the next page? Which filters and sort keys work for favourites? Which boolean encodings and combinations are supported? Is an excessive `per_page` clamped or rejected? |
-| Recipe card/detail responses; `RecipeResource`, `RecipeIngredientResource`, `RecipeStepResource`, `VideoResource`, `EnumResource` | String flag value sets, optional field conditions, cost and quantity formatting, timer type, video duration unit and enum value sets are not documented. | Confirm actual flag values, lock/detail visibility, field presence rules, cost/currency and quantity formats, timer type/nullability, video duration unit and enum values. |
-| `GET /ramadan`; `RamadanCardResource` | The shape is defined, but the timezone and behavior outside Ramadan are not documented for this endpoint. | What are the timezone/date-time guarantees and which upcoming meal and timestamp are returned outside Ramadan? |
-| All operations / deployment | Only one HTTP server is listed. No production/HTTPS address, CORS contract, response headers or body examples are provided. | What is the supported HTTPS base URL for frontend use? Can the contract include CORS and representative success/error payloads with synthetic values? |
+| Scope                                                                                                                             | What is incomplete or ambiguous                                                                                                                                                                                     | Question for the backend team                                                                                                                                                                       |
+| --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `PUT /favorites/{recipe}`, `DELETE /favorites/{recipe}`, `POST /auth/otp`, `POST /auth/sign-out`                                  | `200` uses overlapping, partly unconstrained success/error-like branches.                                                                                                                                           | What is the exact success body in both languages? Are error-shaped branches valid on `200`? If so, what is the stable discriminator, and what is the type of `error.request_id`?                    |
+| `POST /auth/register`, `POST /auth/sign-in`                                                                                       | Business errors are mentioned only in operation summaries; optional guest bearer behavior is prose-only.                                                                                                            | Add the missing status/content/schema entries and document how an absent, expired or non-guest bearer affects migration.                                                                            |
+| `POST /auth/guest`, register, sign-in, `GET /auth/me`; `UserResource`                                                             | Issuance summaries imply a token, but the shared schema marks it optional. Guest `name` and `phone` are required non-null strings with no documented placeholder or guest-specific semantics.                       | Is the token always present on issuance and absent on `/auth/me`? What values represent missing guest profile fields? What are token lifetime and invalidation rules?                               |
+| OTP, register and sign-in request schemas                                                                                         | Phone and OTP code are typed as strings only. OTP quotas are stated, but the other auth quotas and retry metadata are absent.                                                                                       | Which phone representations and OTP lengths/characters are accepted? How long is the code valid, and how should clients determine when to retry?                                                    |
+| `GET /recipes`, `GET /favorites`                                                                                                  | Pagination metadata exists without a documented page selector. Favourites claims the recipe filters but models only `has_video` and `per_page`. Boolean and nested sort serialization are only partially described. | How does the client request the next page? Which filters and sort keys work for favourites? Which boolean encodings and combinations are supported? Is an excessive `per_page` clamped or rejected? |
+| Recipe card/detail responses; `RecipeResource`, `RecipeIngredientResource`, `RecipeStepResource`, `VideoResource`, `EnumResource` | String flag value sets, optional field conditions, cost and quantity formatting, timer type, video duration unit and enum value sets are not documented.                                                            | Confirm actual flag values, lock/detail visibility, field presence rules, cost/currency and quantity formats, timer type/nullability, video duration unit and enum values.                          |
+| `GET /ramadan`; `RamadanCardResource`                                                                                             | The shape is defined, but the timezone and behavior outside Ramadan are not documented for this endpoint.                                                                                                           | What are the timezone/date-time guarantees and which upcoming meal and timestamp are returned outside Ramadan?                                                                                      |
+| All operations / deployment                                                                                                       | Only one HTTP server is listed. No production/HTTPS address, CORS contract, response headers or body examples are provided.                                                                                         | What is the supported HTTPS base URL for frontend use? Can the contract include CORS and representative success/error payloads with synthetic values?                                               |
 
 ## Source and verification
 
