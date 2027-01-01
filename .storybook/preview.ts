@@ -6,7 +6,8 @@ const preview: Preview = {
     (Story, { parameters }) => {
       // Portals render outside the story subtree and inherit from this root.
       document.documentElement.lang = "ar-EG";
-      document.documentElement.dir = parameters.direction === "ltr" ? "ltr" : "rtl";
+      document.documentElement.dir =
+        parameters.direction === "ltr" ? "ltr" : "rtl";
       return Story();
     },
   ],

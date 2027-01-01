@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+
 import { DesktopSideRail } from "./desktop-side-rail";
 
 const meta = {
@@ -10,7 +11,9 @@ const meta = {
     (Story) => (
       <div className="flex min-h-dvh">
         <Story />
-        <main className="flex-1 p-8"><h1 className="text-2xl font-bold">اختيارات الشيف</h1></main>
+        <main className="flex-1 p-8">
+          <h1 className="text-2xl font-bold">اختيارات الشيف</h1>
+        </main>
       </div>
     ),
   ],

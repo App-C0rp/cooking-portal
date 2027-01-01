@@ -1,7 +1,11 @@
 import { cn } from "cn";
+
 import { TextInput, type TextInputProps } from "./text-input";
 
-type OtpInputProps = Omit<TextInputProps, "dir" | "type" | "inputMode" | "autoComplete">;
+type OtpInputProps = Omit<
+  TextInputProps,
+  "dir" | "type" | "inputMode" | "autoComplete"
+>;
 
 export function OtpInput({ className, ...props }: OtpInputProps) {
   return (

@@ -1,4 +1,7 @@
-import { SharedNavigation, type SharedNavigationProps } from "./shared-navigation";
+import {
+  SharedNavigation,
+  type SharedNavigationProps,
+} from "./shared-navigation";
 
 /** Reserve a row for the bar below the scrollable content rather than overlaying it. */
 export function MobileTabBar(props: Omit<SharedNavigationProps, "layout">) {

@@ -1,5 +1,8 @@
 import { BrandLogo } from "./brand-logo";
-import { SharedNavigation, type SharedNavigationProps } from "./shared-navigation";
+import {
+  SharedNavigation,
+  type SharedNavigationProps,
+} from "./shared-navigation";
 
 export function DesktopSideRail(props: Omit<SharedNavigationProps, "layout">) {
   return (

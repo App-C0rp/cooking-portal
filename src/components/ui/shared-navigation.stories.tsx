@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+
 import { SharedNavigation } from "./shared-navigation";
 
 const meta = {

@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+
 import { OtpInput } from "./otp-input";
 
 const meta = {

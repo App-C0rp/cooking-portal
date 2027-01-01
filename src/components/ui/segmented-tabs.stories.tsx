@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+
 import { SegmentedTabs } from "./segmented-tabs";
 
 const meta = {
@@ -7,7 +8,11 @@ const meta = {
   args: {
     label: "نوع العرض",
     segments: [
-      { value: "summary", label: "ملخص العرض", content: "نظرة سريعة على المحتوى" },
+      {
+        value: "summary",
+        label: "ملخص العرض",
+        content: "نظرة سريعة على المحتوى",
+      },
       { value: "details", label: "تفاصيل العرض", content: "المعلومات الكاملة" },
       { value: "notes", label: "الملاحظات", content: "ملاحظات إضافية" },
     ],

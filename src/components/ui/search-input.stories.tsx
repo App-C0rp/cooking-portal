@@ -1,8 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { useState } from "react";
+
 import { SearchInput } from "./search-input";
 
-const meta = { title: "UI/Search Input", component: SearchInput } satisfies Meta<typeof SearchInput>;
+const meta = {
+  title: "UI/Search Input",
+  component: SearchInput,
+} satisfies Meta<typeof SearchInput>;
 export default meta;
 
 function Example() {
@@ -11,8 +15,12 @@ function Example() {
   return (
     <div className="space-y-3">
       <SearchInput
-        label="عبارة البحث" submitLabel="بحث" clearLabel="مسح البحث"
-        value={value} onValueChange={setValue} onSearch={setQuery}
+        label="عبارة البحث"
+        submitLabel="بحث"
+        clearLabel="مسح البحث"
+        value={value}
+        onValueChange={setValue}
+        onSearch={setQuery}
       />
       <p role="status">{query && `تم البحث عن: ${query}`}</p>
     </div>

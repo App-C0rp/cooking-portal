@@ -8,7 +8,10 @@ interface BrandLogoProps {
 export function BrandLogo({ decorative = false, className }: BrandLogoProps) {
   return (
     <span
-      className={cn("inline-block text-2xl font-extrabold tracking-normal", className)}
+      className={cn(
+        "inline-block text-2xl font-extrabold tracking-normal",
+        className,
+      )}
       role={decorative ? undefined : "img"}
       aria-label={decorative ? undefined : "مطبخنا"}
       aria-hidden={decorative || undefined}

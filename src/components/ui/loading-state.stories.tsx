@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+
 import { LoadingState } from "./loading-state";
 
 const meta = {
@@ -9,4 +10,6 @@ const meta = {
 
 export default meta;
 export const Default: StoryObj<typeof meta> = {};
-export const Saving: StoryObj<typeof meta> = { args: { label: "جاري حفظ التغييرات" } };
+export const Saving: StoryObj<typeof meta> = {
+  args: { label: "جاري حفظ التغييرات" },
+};

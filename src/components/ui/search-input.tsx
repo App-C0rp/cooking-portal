@@ -2,6 +2,7 @@
 
 import { Cancel01Icon } from "@hugeicons/core-free-icons";
 import { useRef } from "react";
+
 import { Button } from "./button";
 import { IconButton } from "./icon-button";
 import { TextInput } from "./text-input";
@@ -15,7 +16,14 @@ interface SearchInputProps {
   onSearch: (query: string) => void;
 }
 
-export function SearchInput({ label, submitLabel, clearLabel, value, onValueChange, onSearch }: SearchInputProps) {
+export function SearchInput({
+  label,
+  submitLabel,
+  clearLabel,
+  value,
+  onValueChange,
+  onSearch,
+}: SearchInputProps) {
   const input = useRef<HTMLInputElement>(null);
   return (
     <form
@@ -46,7 +54,9 @@ export function SearchInput({ label, submitLabel, clearLabel, value, onValueChan
           }}
         />
       )}
-      <Button type="submit" className="min-h-11">{submitLabel}</Button>
+      <Button type="submit" className="min-h-11">
+        {submitLabel}
+      </Button>
     </form>
   );
 }

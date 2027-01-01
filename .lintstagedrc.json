@@ -1,0 +1,7 @@
+{
+  "*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}": [
+    "eslint --fix --no-warn-ignored",
+    "prettier --write"
+  ],
+  "*.{css,html,json,md,mdx,yaml,yml}": "prettier --write"
+}

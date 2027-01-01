@@ -1,6 +1,3 @@
 export default function VerifyLoginPage() {
-  return (
-    <h1>Verify Login Page</h1>
-  )
-
+  return <h1>Verify Login Page</h1>;
 }

@@ -1,13 +1,21 @@
 import { HugeiconsIcon, type HugeiconsIconProps } from "@hugeicons/react";
 import { cn } from "cn";
 
-export interface IconProps extends Omit<HugeiconsIconProps, "aria-hidden" | "aria-label" | "role"> {
+export interface IconProps extends Omit<
+  HugeiconsIconProps,
+  "aria-hidden" | "aria-label" | "role"
+> {
   label?: string;
   /** Enable only for glyphs whose meaning follows reading direction. */
   directional?: boolean;
 }
 
-export function Icon({ label, directional = false, className, ...props }: IconProps) {
+export function Icon({
+  label,
+  directional = false,
+  className,
+  ...props
+}: IconProps) {
   return (
     <HugeiconsIcon
       {...props}
