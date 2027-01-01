@@ -69,3 +69,30 @@ Consider SEO and accessibility in every implementation. For any change that affe
 - Add a test file with every new feature. Test observable behavior, including relevant error and accessibility states. Add regression coverage when changing existing behavior.
 - Add or update a colocated Storybook story for new or changed shared UI. Show meaningful variants and interaction states in the Arabic RTL preview. Stories do not replace the feature's test file.
 - Update the [global component tracker](docs/GLOBAL-COMPONENTS.md) with the implementation, story, test, and next action. Mark a component done only after the applicable checks pass.
+
+## Feature structure and responsive implementation
+
+- Follow the [project architecture](docs/ARCHITECTURE.md). Keep Next.js
+  entries in `src/app` thin and put each implemented business feature in
+  `src/features/<feature>/`: `page.tsx` composes the screen, `components/`
+  holds feature UI, `hooks/` holds feature hooks, and `lib/` holds services,
+  contracts, and non-React logic. Create folders only when they have a
+  responsibility.
+- Keep reusable primitives in `src/components/ui`, shared navigation and
+  layout pieces in `src/components/layout`, app-wide configuration in
+  `src/config`, generic helpers in `src/lib`, and shared design tokens in
+  `src/styles`.
+- Use direct `@/` imports across layers and relative imports within a feature
+  or shared component group. Features must not import routes or another
+  feature's internals; shared modules must not depend on features. Keep
+  server-only data access out of client module graphs.
+- For Figma-led features, review and identify both the mobile and desktop
+  frames before coding. Implement and verify mobile first, then adapt the same
+  feature for wider screens. Use the existing responsive utilities and design
+  tokens, test intermediate widths and both sides of layout changes, and
+  treat Figma reference widths as test targets, not breakpoint values.
+- Before implementing a feature, check the installed packages, lockfile,
+  shared components, and current framework guidance. Reuse compatible
+  libraries first. Before adding a dependency, verify its support for the
+  locked framework versions, the applicable server/client runtime, and
+  relevant RTL and accessibility behavior.

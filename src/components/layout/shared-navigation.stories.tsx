@@ -12,3 +12,6 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 export const NoCurrentDestination: Story = { args: { currentPath: "/search" } };
+export const UnavailableDestinations: Story = {
+  args: { currentPath: "/", layout: "tabs", availableHrefs: ["/"] },
+};

@@ -1,10 +1,15 @@
-import { IftarDishesDialog } from "@/components/iftar-dishes-dialog";
+import type { Metadata } from "next";
 
-export default function HomePage() {
-  return (
-    <main>
-      <h1>الرئيسية</h1>
-      <IftarDishesDialog />
-    </main>
-  );
-}
+import { getPublicSiteUrl } from "@/config/site-url";
+
+export { HomePage as default } from "@/features/home/page";
+
+const canonical = getPublicSiteUrl();
+
+export const metadata: Metadata = {
+  title: "مطبخنا | وصفات رمضان وأفكار للفطار",
+  description: "اكتشف وصفات وأفكار لسفرة رمضان مع مطبخنا.",
+  ...(canonical
+    ? { alternates: { canonical } }
+    : { robots: { index: false, follow: true } }),
+};

@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 
-import { Button } from "./button";
+import { Button } from "@/components/ui/button";
+
 import { MobileTabBar } from "./mobile-tab-bar";
 
 const meta = {

@@ -36,7 +36,7 @@ src/app/
 
 `(portal)` and `(auth)` group screens without changing their URLs. Desktop and mobile share the same routes. **Chef’s Picks (اختيارات الشيف)** is a standalone destination, separate from Explore. **[Plan 2](https://www.figma.com/design/4E8VMa9pomxeXmDpmMWv0y/Orange-UI?node-id=696-1939)** opens over Home and keeps `/`; there is no separate dish-selection route.
 
-These files are scaffolds. Home uses the [dish-selection dialog](../src/components/iftar-dishes-dialog.tsx) from the global components folder. The dialog opens and dismisses, but the full planner flow, dish controls, responsive navigation, and access rules are not yet wired.
+The [Home feature](../src/features/home/page.tsx) now composes the responsive navigation and public recipe feeds. Its [Ramadan panel](../src/features/home/components/ramadan-panel.tsx) retains the dish-selection dialog on Home. Planner generation, dish controls, access rules, and the other page scaffolds are separate work.
 
 ## Decisions before implementation
 

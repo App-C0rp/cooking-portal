@@ -16,7 +16,9 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Home is composed in [the Home feature](src/features/home/page.tsx) and exposed
+by [the Home route](<src/app/(portal)/page.tsx>). See the
+[architecture guide](docs/ARCHITECTURE.md) for where to put new code.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
@@ -53,12 +55,33 @@ packages, `@/` aliases, then relative paths. It alphabetizes paths within each
 group and leaves side-effect imports, such as standalone CSS imports, in place.
 Mark imports used only as types with `import type` or an inline `type` specifier.
 
+## Homepage
+
+Set `COOKING_API_BASE_URL` in the git-ignored root `.env` file for local
+development, or in the deployment environment for hosted builds.
+Use the full API base path including its version, without query parameters
+or credentials. Home requests the public Arabic feeds on the server; no
+fixture data is used when configuration or a feed is unavailable.
+
+Set `COOKING_SITE_URL` to the public HTTPS origin at build time to publish
+Home's canonical URL and sitemap entry. Without it, Home sends `noindex`.
+
+Run the browser and API contract checks with:
+
+```sh
+npx playwright test --config playwright.home.config.ts
+```
+
+The test starts Next.js and a local fixture API independently of the default
+dev server. See the [Home plan](docs/superpowers/plans/2027-01-01-home-page.md)
+for backend constraints and rollout details.
+
 ## Shared UI catalog
 
 Run `npm run storybook` and open [Storybook on port 6006](http://localhost:6006).
-Stories live beside their shared components and preview Arabic (`ar-EG`) in
-RTL. Set a story's `parameters.direction` to `"ltr"` for an isolated direction
-check, including portaled content.
+Stories live beside shared primitives and layout components and preview Arabic
+(`ar-EG`) in RTL. Set a story's `parameters.direction` to `"ltr"` for an
+isolated direction check, including portaled content.
 
 ```sh
 npx playwright install chromium
