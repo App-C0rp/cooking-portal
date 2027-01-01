@@ -3,6 +3,8 @@ import "server-only";
 import { cache } from "react";
 import { z } from "zod";
 
+import { getCookingApiBase } from "@/config/cooking-api";
+
 // Validate only the documented fields Home consumes. Unused fields remain on the API.
 const recipeSchema = z.object({
   id: z.int(),
@@ -48,25 +50,11 @@ function warnFeedFailure(feed: Feed, reason: FeedFailure, status?: number) {
 }
 
 function readApiBase(configuredBase: string | undefined) {
-  if (!configuredBase) {
-    console.warn("[home-api] COOKING_API_BASE_URL is missing");
-    return null;
+  const base = getCookingApiBase(configuredBase);
+  if (!base) {
+    const reason = configuredBase ? "invalid" : "missing";
+    console.warn(`[home-api] COOKING_API_BASE_URL is ${reason}`);
   }
-
-  const base = URL.parse(configuredBase);
-  if (
-    !base ||
-    !["https:", "http:"].includes(base.protocol) ||
-    base.username ||
-    base.password ||
-    base.search ||
-    base.hash
-  ) {
-    console.warn("[home-api] COOKING_API_BASE_URL is invalid");
-    return null;
-  }
-
-  base.pathname = base.pathname.replace(/\/*$/, "/");
   return base;
 }
 

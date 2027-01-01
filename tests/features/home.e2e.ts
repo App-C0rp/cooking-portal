@@ -86,7 +86,7 @@ test("real page requests the documented Arabic feeds and exposes recipe content 
 }) => {
   const response = await request.get("/");
   const html = await response.text();
-  expect(html.includes(">عدس بالكمون</h3>")).toBe(true);
+  expect(html).toMatch(/<a[^>]+href="\/recipes\/7"[^>]*>عدس بالكمون<\/a>/);
   expect(html).toContain("وصفات رمضان وأفكار للفطار");
   const canonical = html.match(/rel="canonical" href="([^"]+)"/)?.[1];
   expect(canonical && new URL(canonical).href).toBe("https://cooking.example/");

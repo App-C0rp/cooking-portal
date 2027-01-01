@@ -23,7 +23,7 @@ src/app/
 │   ├── search/page.tsx                        # /search
 │   ├── favorites/page.tsx                     # /favorites
 │   ├── account/page.tsx                       # /account
-│   ├── recipes/[slug]/page.tsx                 # /recipes/:slug
+│   ├── recipes/[id]/page.tsx                   # /recipes/:id
 │   └── planner/iftar/
 │       ├── layout.tsx                         # Shared Iftar planner layout boundary
 │       ├── page.tsx                           # /planner/iftar — diner count
@@ -36,7 +36,7 @@ src/app/
 
 `(portal)` and `(auth)` group screens without changing their URLs. Desktop and mobile share the same routes. **Chef’s Picks (اختيارات الشيف)** is a standalone destination, separate from Explore. **[Plan 2](https://www.figma.com/design/4E8VMa9pomxeXmDpmMWv0y/Orange-UI?node-id=696-1939)** opens over Home and keeps `/`; there is no separate dish-selection route.
 
-The [Home feature](../src/features/home/page.tsx) now composes the responsive navigation and public recipe feeds. Its [Ramadan panel](../src/features/home/components/ramadan-panel.tsx) retains the dish-selection dialog on Home. Planner generation, dish controls, access rules, and the other page scaffolds are separate work.
+The [Home feature](../src/features/home/page.tsx) composes the responsive navigation and public recipe feeds and links to [Recipe Detail](../src/features/recipe-detail/page.tsx) by numeric ID. The [Ramadan panel](../src/features/home/components/ramadan-panel.tsx) retains the dish-selection dialog on Home. Planner generation, dish controls, and entitlement behavior are separate work.
 
 ## Decisions before implementation
 

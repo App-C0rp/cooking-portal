@@ -26,4 +26,6 @@
 | 18    | Desktop Side Rail | [Done](../src/components/layout/desktop-side-rail.tsx) | [Verified](../src/components/layout/desktop-side-rail.stories.tsx) | [Passed](../tests/components/desktop-side-rail.spec.ts) | Integrated on Home; reuse for other portal pages as they ship              |
 | 19    | Mobile Tab Bar    | [Done](../src/components/layout/mobile-tab-bar.tsx)    | [Verified](../src/components/layout/mobile-tab-bar.stories.tsx)    | [Passed](../tests/components/mobile-tab-bar.spec.ts)    | Integrated on Home; reuse for other portal pages as they ship              |
 
-**Next:** Extend the verified navigation to the other portal screens when they are ready. The [Home browser tests](../tests/features/home.e2e.ts) cover the responsive handoff between tabs and rail. Feature-specific components are not included in this count.
+**Recipe Detail:** The [recipe shell](../src/features/recipe-detail/components/recipe-detail-layout.tsx) reuses the desktop rail and mobile tab bar, and [recipe instructions](../src/features/recipe-detail/components/recipe-instructions.tsx) reuse Segmented Tabs. Their Arabic RTL stories are linked above; [Recipe Detail browser tests](../tests/features/recipe-detail.e2e.ts) cover the responsive layout and keyboard tab selection. The recipe components are feature-owned and not counted above.
+
+**Next:** Extend the verified navigation to other portal screens as their routes ship. The [Home browser tests](../tests/features/home.e2e.ts) also cover the responsive handoff between tabs and rail.

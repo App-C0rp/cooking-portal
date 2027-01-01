@@ -55,16 +55,26 @@ packages, `@/` aliases, then relative paths. It alphabetizes paths within each
 group and leaves side-effect imports, such as standalone CSS imports, in place.
 Mark imports used only as types with `import type` or an inline `type` specifier.
 
-## Homepage
+## Home and Recipe Detail
 
 Set `COOKING_API_BASE_URL` in the git-ignored root `.env` file for local
 development, or in the deployment environment for hosted builds.
 Use the full API base path including its version, without query parameters
-or credentials. Home requests the public Arabic feeds on the server; no
-fixture data is used when configuration or a feed is unavailable.
+or credentials. Home requests the public Arabic feeds on the server. Its recipe
+links open `/recipes/:id`, which requests the corresponding anonymous detail
+resource. No fixture data is served when the API is unconfigured or unavailable.
 
 Set `COOKING_SITE_URL` to the public HTTPS origin at build time to publish
-Home's canonical URL and sitemap entry. Without it, Home sends `noindex`.
+Home's canonical URL and sitemap entry and canonical links for substantive public
+recipes. Without it, these routes send `noindex`. Recipe URLs are discovery links
+from Home; recipe sitemap entries are deferred until there is a verified way to
+enumerate published, indexable details.
+
+Recipe Detail keeps its loading shell and one upstream detail request. If the
+API returns 404 after streaming starts, Next.js sends the localized not-found
+screen with `noindex` under HTTP 200. Recipe Detail playback is deferred until
+caption availability is verified; images, ingredients, and written steps remain
+available.
 
 Run the browser and API contract checks with:
 
@@ -73,7 +83,7 @@ npx playwright test --config playwright.home.config.ts
 ```
 
 The test starts Next.js and a local fixture API independently of the default
-dev server. See the [Home plan](docs/superpowers/plans/2027-01-01-home-page.md)
+dev server. See the [rollout plan](docs/superpowers/plans/2027-01-01-figma-api-page-rollout.md)
 for backend constraints and rollout details.
 
 ## Shared UI catalog
