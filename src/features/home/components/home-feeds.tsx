@@ -1,7 +1,9 @@
 import { connection } from "next/server";
 import type { ReactNode } from "react";
 
-import { getPublicMediaUrl, getPublicVideoUrl } from "../lib/home-media.utils";
+import { getPublicMediaUrl } from "@/lib/public-media-url";
+
+import { getPublicVideoUrl } from "../lib/home-media.utils";
 import { getHomeData } from "../lib/home.service";
 import { HomeCarousel } from "./home-carousel";
 import { RecipeCard } from "./recipe-card";

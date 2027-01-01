@@ -5,7 +5,9 @@ const fixtureUrl = "http://127.0.0.1:3016";
 
 export default defineConfig({
   testDir: "./tests/features",
-  testMatch: "home.e2e.ts",
+  testMatch: ["home.e2e.ts", "recipe-detail.e2e.ts"],
+  // The suites share one fixture server with a mutable scenario and request log.
+  workers: 1,
   use: { ...devices["Desktop Chrome"], baseURL: appUrl },
   webServer: [
     {

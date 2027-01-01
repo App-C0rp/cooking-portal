@@ -92,5 +92,64 @@ createServer((request, response) => {
       meta: { current_page: 1, last_page: 1, per_page: 15, total: 2 },
     });
   }
+  if (path === "/api/v1/recipes/7") {
+    if (scenario === "malformed") {
+      return send(response, 200, { data: { id: 7, title: "بيانات ناقصة" } });
+    }
+    const data = recipe(7, "عدس بالكمون", {
+      description: "شوربة عدس سهلة بالكمون.",
+      cost_per_person: "15.50",
+      image: {
+        id: 1,
+        name: "test",
+        mime_type: "image/svg+xml",
+        url: "https://media.example/lentils.svg",
+        order: null,
+      },
+      dish_type: { id: 1, name: "شوربة" },
+      meals: [],
+      tags: [],
+      ingredients: [
+        {
+          id: 1,
+          text: "عدس",
+          quantity: "1/2",
+          unit: { value: "cup", label: "كوب" },
+        },
+        { id: 2, text: "كمون", quantity: null, unit: null },
+        { id: 3, text: null, quantity: null, unit: null },
+      ],
+      steps: [{ text: "اغسل العدس جيدًا.", timer_seconds: {} }],
+    });
+
+    if (scenario === "locked") {
+      Object.assign(data, {
+        is_locked: true,
+        is_free: false,
+        has_video: true,
+        video: { url: "https://media.example/private.mp4", duration: null },
+      });
+    } else if (scenario === "partial") {
+      Object.assign(data, {
+        title: null,
+        description: null,
+        image: null,
+        ingredients: [],
+        steps: null,
+        has_video: true,
+        video: { url: null, duration: null },
+      });
+    } else if (scenario === "video") {
+      Object.assign(data, {
+        has_video: true,
+        video: { url: "https://media.example/lentils.mp4", duration: null },
+      });
+    }
+
+    if (scenario === "slow") {
+      return setTimeout(() => send(response, 200, { data }), 800);
+    }
+    return send(response, 200, { data });
+  }
   return send(response, 404, {});
 }).listen(3016, "127.0.0.1");

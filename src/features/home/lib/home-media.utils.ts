@@ -1,12 +1,6 @@
-import type { HomeRecipe } from "./home.service";
+import { getPublicMediaUrl } from "@/lib/public-media-url";
 
-export function getPublicMediaUrl(value: string | null | undefined) {
-  if (!value) return undefined;
-  const url = URL.parse(value);
-  return url?.protocol === "https:" && !url.username && !url.password
-    ? url.href
-    : undefined;
-}
+import type { HomeRecipe } from "./home.service";
 
 export function getPublicVideoUrl(recipe: HomeRecipe) {
   if (!recipe.has_video || !recipe.is_free || recipe.is_locked)
