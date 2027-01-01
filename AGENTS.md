@@ -16,6 +16,34 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 <!-- END:nextjs-agent-upgrade -->
 
+## API Integration Rules
+
+- Always consult [docs/API_CONTRACTS.md](docs/API_CONTRACTS.md) before implementing
+  or modifying API integrations.
+- Follow the documented request and response contracts.
+- Do not assume undocumented API behavior.
+- Do not invent request or response properties.
+- Preserve backend property names and data types.
+- Report inconsistencies between the API documentation
+  and existing implementations before making changes.
+- Request clarification when an API contract is incomplete
+  or ambiguous.
+- Do not modify API contracts without verified evidence.
+
+## Documentation Security
+
+All generated documentation must be safe to commit
+to the project's authorized GitHub repository.
+
+- Never include real credentials, tokens, cookies,
+  passwords, or API keys.
+- Replace sensitive examples with placeholders.
+- Remove real customer data.
+- Flag confidential endpoints and internal infrastructure.
+- Review generated files for sensitive information
+  before marking the task complete.
+- Do not commit or push files without my approval.
+
 ## TypeScript conventions
 
 - Use `interface` for named object shapes, including component props. Use `extends` when the interface adds fields to another object type.
