@@ -2,25 +2,25 @@
 :root {
   /* Figma sRGB palette expressed in OKLCH. */
   --or-orange: oklch(72.15626% 0.190347 50.1512);
-  --or-orange-light: oklch(77.07447% 0.170978 62.8770);
+  --or-orange-light: oklch(77.07447% 0.170978 62.877);
   --or-orange-headline: oklch(70.28963% 0.197881 43.3643);
-  --or-gold: oklch(62.48894% 0.131339 71.4470);
+  --or-gold: oklch(62.48894% 0.131339 71.447);
   --or-planner-stroke: oklch(79.95455% 0.117108 80.0804);
   --or-timer-surface: oklch(97.39288% 0.022517 78.2215);
   --or-suhoor-deep: oklch(19.26373% 0.047254 288.8245);
-  --or-ink: oklch(30.77939% 0.030373 45.0160);
+  --or-ink: oklch(30.77939% 0.030373 45.016);
   --or-ink-muted: oklch(47.85084% 0.048012 66.2577);
-  --or-border-sand: oklch(89.04730% 0.042781 77.6169);
+  --or-border-sand: oklch(89.0473% 0.042781 77.6169);
   --or-white: oklch(100% 0 0);
   --or-cream: oklch(97.19903% 0.021972 74.1011);
   --or-chip-surface: oklch(97.39288% 0.022517 78.2215);
   --or-iftar-top: oklch(96.68162% 0.036396 86.1735);
-  --or-iftar-bottom: oklch(90.92582% 0.073617 78.6920);
-  --or-night-gold: oklch(86.64784% 0.111603 85.7590);
+  --or-iftar-bottom: oklch(90.92582% 0.073617 78.692);
+  --or-night-gold: oklch(86.64784% 0.111603 85.759);
   --or-scrim: oklch(19.93351% 0.017483 58.4059 / 50%);
 
-  --or-font-display: 'Baloo Bhaijaan 2', 'Noto Sans Arabic', Arial, sans-serif;
-  --or-font-body: Rubik, 'Noto Sans Arabic', Arial, sans-serif;
+  --or-font-display: "Baloo Bhaijaan 2", "Noto Sans Arabic", Arial, sans-serif;
+  --or-font-body: Rubik, "Noto Sans Arabic", Arial, sans-serif;
   --or-type-hero: 800 2rem / 2.75rem var(--or-font-display);
   --or-type-h1: 700 1.75rem / 2.375rem var(--or-font-display);
   --or-type-h2: 700 1.5rem / 2.125rem var(--or-font-display);
@@ -46,7 +46,7 @@
   --or-radius-full: 999px;
   --or-icon-size: 1.5rem;
   --or-shadow-cta: 0 6px 16px oklch(72.15626% 0.190347 50.1512 / 30%);
-  --or-shadow-planner: 0 10px 24px oklch(65.16977% 0.133390 68.2371 / 14%);
+  --or-shadow-planner: 0 10px 24px oklch(65.16977% 0.13339 68.2371 / 14%);
   --or-shadow-media: 0 4px 12px oklch(0% 0 0 / 35%);
 
   /* UI roles proposed for the frontend. Suhoor gradient stops need sign-off. */
@@ -60,14 +60,30 @@
   --or-focus-ring: var(--or-ink);
   --or-active: var(--or-orange);
   --or-target-size: 2.75rem;
-  --or-cta-fill: linear-gradient(100deg in srgb, var(--or-orange), var(--or-orange-light));
+  --or-cta-fill: linear-gradient(
+    100deg in srgb,
+    var(--or-orange),
+    var(--or-orange-light)
+  );
   --or-cta-text: var(--or-ink);
-  --or-iftar-fill: linear-gradient(in srgb, var(--or-iftar-top), var(--or-iftar-bottom));
-  --or-suhoor-fill: linear-gradient(in srgb, var(--or-timer-surface), var(--or-night-gold));
-  --or-suhoor-action-fill: linear-gradient(100deg in srgb, var(--or-night-gold), var(--or-gold));
+  --or-iftar-fill: linear-gradient(
+    in srgb,
+    var(--or-iftar-top),
+    var(--or-iftar-bottom)
+  );
+  --or-suhoor-fill: linear-gradient(
+    in srgb,
+    var(--or-timer-surface),
+    var(--or-night-gold)
+  );
+  --or-suhoor-action-fill: linear-gradient(
+    100deg in srgb,
+    var(--or-night-gold),
+    var(--or-gold)
+  );
   --or-suhoor-action-text: var(--or-suhoor-deep);
   --or-error: oklch(47.67541% 0.163851 30.8758);
-  --or-error-surface: oklch(96.80450% 0.016111 36.5291);
+  --or-error-surface: oklch(96.8045% 0.016111 36.5291);
   --or-success: oklch(44.02599% 0.079725 161.0214);
   --or-success-surface: oklch(96.22433% 0.015681 160.6249);
 }
