@@ -153,7 +153,9 @@ test("null artwork and locked or missing media never expose video playback", asy
   await request.post(`${fixtureUrl}/_scenario/locked`);
   await page.goto("/");
   await expect(
-    page.getByRole("heading", { name: "عدس بالكمون" }),
+    page
+      .getByRole("region", { name: "وصفات مميزة" })
+      .getByRole("heading", { name: "عدس بالكمون" }),
   ).toBeVisible();
   await expect(page.getByText("لا توجد فيديوهات متاحة الآن.")).toBeVisible();
   await expect(page.locator("video")).toHaveCount(0);

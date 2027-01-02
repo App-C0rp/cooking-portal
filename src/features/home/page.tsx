@@ -23,7 +23,7 @@ const bodyFont = Rubik({
   variable: "--home-body",
 });
 
-const availableHrefs = ["/"];
+const availableHrefs = ["/", "/explore"];
 const navigationClass =
   "[--accent:var(--or-surface)] [--card:var(--or-orange)] [--card-foreground:var(--or-ink)]";
 

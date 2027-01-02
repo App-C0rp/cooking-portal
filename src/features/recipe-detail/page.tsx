@@ -61,6 +61,7 @@ export async function RecipeDetailPage({
     },
   ].filter(({ value }) => value?.trim());
 
+  const cookTime = minutes ? `PT${minutes}M` : undefined;
   const structuredData =
     title && image && ingredients.length && steps.length
       ? {
@@ -69,7 +70,7 @@ export async function RecipeDetailPage({
           name: title,
           image,
           description: description || undefined,
-          cookTime: minutes ? `PT${minutes}M` : undefined,
+          cookTime,
           recipeIngredient: ingredients.map(({ text, quantity, unit }) =>
             [text, quantity, unit].filter(Boolean).join(" "),
           ),

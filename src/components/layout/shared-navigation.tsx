@@ -48,6 +48,7 @@ export function SharedNavigation({
         className={cn(tabs ? "grid grid-cols-5 gap-1" : "grid gap-1")}
       >
         {destinations.map(({ href, label, icon }) => {
+          const current = pathname === href ? "page" : undefined;
           const content = (
             <>
               <Icon icon={icon} className="size-5" />
@@ -60,7 +61,7 @@ export function SharedNavigation({
               {!availableHrefs || availableHrefs.includes(href) ? (
                 <a
                   href={href}
-                  aria-current={pathname === href ? "page" : undefined}
+                  aria-current={current}
                   className={cn(
                     itemClass,
                     "hover:bg-muted aria-[current=page]:bg-accent aria-[current=page]:text-accent-foreground aria-[current=page]:underline underline-offset-4",
