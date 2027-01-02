@@ -22,6 +22,49 @@ function recipe(id, title, extra = {}) {
   };
 }
 
+const soup = { id: 21, name: "شوربة", image: null };
+const mainDish = { id: 3, name: "أطباق رئيسية", image: null };
+const iftar = { id: 1, slug: "iftar", name: "الإفطار" };
+const suhoor = { id: 2, slug: "suhoor", name: "السحور" };
+
+const lentilRecipe = recipe(7, "عدس بالكمون", {
+  description: "شوربة عدس سهلة بالكمون.",
+  cost_per_person: "15.50",
+  image: {
+    id: 1,
+    name: "test",
+    mime_type: "image/svg+xml",
+    url: "https://media.example/lentils.svg",
+    order: null,
+  },
+  dish_type: soup,
+  meals: [iftar],
+  tags: [],
+  ingredients: [
+    {
+      id: 1,
+      text: "عدس",
+      quantity: "1/2",
+      unit: { value: "cup", label: "كوب" },
+    },
+    { id: 2, text: "كمون", quantity: null, unit: null },
+    { id: 3, text: null, quantity: null, unit: null },
+  ],
+  steps: [{ text: "اغسل العدس جيدًا.", timer_seconds: {} }],
+});
+
+const mainDishDetails = {
+  dish_type: mainDish,
+  meals: [suhoor],
+  tags: [],
+  ingredients: [],
+};
+const exploreRecipes = [
+  recipe(11, "أرز بالخضار", mainDishDetails),
+  recipe(12, `وصفة مطوّلة ${"لذيذة".repeat(24)}`, mainDishDetails),
+  lentilRecipe,
+];
+
 function send(response, status, body) {
   response.writeHead(status, { "Content-Type": "application/json" });
   response.end(JSON.stringify(body));
@@ -83,44 +126,106 @@ createServer((request, response) => {
       meta: { current_page: 1, last_page: 1, per_page: 2, total: 1 },
     });
   }
-  if (path === "/api/v1/recipes") {
+  if (path === "/api/v1/dish-types") {
+    if (scenario === "explore-slow") return send(response, 503, {});
+    if (scenario === "explore-scrolled") {
+      return send(response, 200, {
+        data: [
+          ...Array.from({ length: 36 }, (_, index) => ({
+            id: 100 + index,
+            name: `تصنيف الطبق رقم ${index + 1}`,
+            image: null,
+          })),
+          soup,
+        ],
+      });
+    }
     return send(response, 200, {
       data: [
-        recipe(11, "أرز بالخضار"),
-        recipe(12, `وصفة مطوّلة ${"لذيذة".repeat(24)}`),
+        {
+          ...soup,
+          name: scenario === "explore-unnamed" ? null : soup.name,
+        },
+        mainDish,
       ],
-      meta: { current_page: 1, last_page: 1, per_page: 15, total: 2 },
     });
+  }
+  if (path === "/api/v1/meals") {
+    return send(response, 200, {
+      data: [
+        {
+          ...iftar,
+          name: scenario === "explore-unnamed" ? null : iftar.name,
+          image: null,
+        },
+        {
+          ...suhoor,
+          image: {
+            id: 2,
+            name: "Suhoor",
+            url: "https://media.example/suhoor.svg",
+            mime_type: "image/svg+xml",
+            order: null,
+          },
+        },
+      ],
+    });
+  }
+  if (path === "/api/v1/tags") {
+    return send(response, 200, {
+      data: [
+        { id: 1, slug: "quick-meals", name: "وجبات سريعة" },
+        { id: 2, slug: "budget", name: "اقتصادية" },
+      ],
+    });
+  }
+  const url = new URL(path, "http://localhost");
+  if (url.pathname === "/api/v1/recipes") {
+    if (scenario === "explore-error") {
+      return send(response, 200, { data: "fixture-invalid-data" });
+    }
+    const dishType = url.searchParams.get("dish_type");
+    const meal = url.searchParams.get("meal");
+    const search = url.searchParams.get("search")?.trim().toLowerCase() || "";
+    let catalog = exploreRecipes;
+    if (scenario === "explore-empty") catalog = [];
+    if (scenario === "explore-scrolled") {
+      catalog = Array.from({ length: 15 }, (_, index) =>
+        recipe(200 + index, `وصفة الشوربة رقم ${index + 1}`, {
+          dish_type: soup,
+          meals: [iftar],
+          ingredients: [],
+        }),
+      );
+    }
+    const data = catalog.filter(({ dish_type, meals, title, ingredients }) => {
+      if (dishType && String(dish_type.id) !== dishType) return false;
+      if (meal && !meals.some(({ slug }) => slug === meal)) return false;
+      if ([...search].length < 2) return true;
+
+      return (
+        title.toLowerCase().includes(search) ||
+        ingredients.some(({ text }) => text?.toLowerCase().includes(search))
+      );
+    });
+    const sendRecipes = () =>
+      send(response, 200, {
+        data,
+        meta: {
+          current_page: 1,
+          last_page: 1,
+          per_page: 15,
+          total: data.length,
+        },
+      });
+    if (scenario === "explore-slow") return setTimeout(sendRecipes, 1000);
+    return sendRecipes();
   }
   if (path === "/api/v1/recipes/7") {
     if (scenario === "malformed") {
       return send(response, 200, { data: { id: 7, title: "بيانات ناقصة" } });
     }
-    const data = recipe(7, "عدس بالكمون", {
-      description: "شوربة عدس سهلة بالكمون.",
-      cost_per_person: "15.50",
-      image: {
-        id: 1,
-        name: "test",
-        mime_type: "image/svg+xml",
-        url: "https://media.example/lentils.svg",
-        order: null,
-      },
-      dish_type: { id: 1, name: "شوربة" },
-      meals: [],
-      tags: [],
-      ingredients: [
-        {
-          id: 1,
-          text: "عدس",
-          quantity: "1/2",
-          unit: { value: "cup", label: "كوب" },
-        },
-        { id: 2, text: "كمون", quantity: null, unit: null },
-        { id: 3, text: null, quantity: null, unit: null },
-      ],
-      steps: [{ text: "اغسل العدس جيدًا.", timer_seconds: {} }],
-    });
+    const data = { ...lentilRecipe };
 
     if (scenario === "locked") {
       Object.assign(data, {
@@ -151,5 +256,9 @@ createServer((request, response) => {
     }
     return send(response, 200, { data });
   }
+  const exploreRecipe = exploreRecipes.find(
+    ({ id }) => path === `/api/v1/recipes/${id}`,
+  );
+  if (exploreRecipe) return send(response, 200, { data: exploreRecipe });
   return send(response, 404, {});
 }).listen(3016, "127.0.0.1");

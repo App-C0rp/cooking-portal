@@ -8,10 +8,18 @@ const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
   {
-    files: ["**/*.{js,jsx,mjs,ts,tsx,mts,cts}"],
+    files: ["**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}"],
     plugins: { "import-x": importX },
     settings: { "import-x/internal-regex": "^@/" },
     rules: {
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector: "ConditionalExpression ConditionalExpression",
+          message:
+            "Keep ternaries to one level. Use an if statement or a named intermediate value instead.",
+        },
+      ],
       "import-x/order": [
         "error",
         {

@@ -44,6 +44,10 @@ to the project's authorized GitHub repository.
   before marking the task complete.
 - Do not commit or push files without my approval.
 
+## Code style
+
+- Keep ternary expressions to one level. `isRich ? "rich" : "standard"` is fine; do not put another ternary in the condition or either branch. Use an `if` statement or a named intermediate value instead.
+
 ## TypeScript conventions
 
 - Use `interface` for named object shapes, including component props. Use `extends` when the interface adds fields to another object type.

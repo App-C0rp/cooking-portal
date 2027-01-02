@@ -17,7 +17,7 @@ const body = Rubik({
   variable: "--recipe-body",
 });
 
-const availableHrefs = ["/"];
+const availableHrefs = ["/", "/explore"];
 const navigationClass =
   "[--card:var(--or-orange)] [--card-foreground:var(--or-ink)]";
 
